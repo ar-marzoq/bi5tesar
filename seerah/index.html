@@ -115,7 +115,7 @@ main{padding-block:18px 10px}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0f4a2222}
 .ph{position:relative;aspect-ratio:2/3;background:#d9c9a5;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.num{position:absolute;top:10px;inset-inline-start:10px;background:var(--grn);color:#fff;font:800 16px/1 "Noto Kufi Arabic";border:2px solid var(--gold);border-radius:12px;padding:8px 10px}
+.num{position:absolute;top:10px;inset-inline-start:10px;background:var(--grn);color:#fff;font:800 20px/1 "Noto Kufi Arabic";border:2px solid var(--gold);border-radius:12px;padding:9px 12px;min-width:46px;text-align:center;box-shadow:0 3px 10px #0006;z-index:1}
 .badges{position:absolute;bottom:10px;inset-inline-start:10px;inset-inline-end:10px;display:flex;flex-wrap:wrap;gap:6px}
 .bd{font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;background:#000a;color:#fff}
 .bd.v{background:var(--gold);color:#13321b}
@@ -124,6 +124,7 @@ main{padding-block:18px 10px}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 
 .cb .dt{font-size:13.5px;color:var(--mut)}
+.cb .rn{color:var(--grn);font-weight:700}:root[data-theme=dark] .cb .rn{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cb .rn{color:var(--gold)}}
 .cb .val{font-size:14px;color:var(--gold2);font-weight:700}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
 @media(max-width:600px){.bar{position:static}.bar .wrap{gap:8px}.seg button{padding:0 10px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:9px 10px 11px}.cb .h{font-size:15px}.cb .dt,.cb .val{font-size:12.5px}.num{font-size:13px;padding:6px 8px;top:8px;inset-inline-start:8px}.bd{font-size:11.5px;padding:2px 8px}}
@@ -238,6 +239,9 @@ const PUB=[
 [33,'لا يوقفك الاستهزاء',`وضع المشركون سلا الجزور على ظهر النبي ${S} وهو ساجد عند الكعبة وجعلوا يضحكون، فبقي ساجدًا لا يرفع رأسه حتى جاءت فاطمة رضي الله عنها فطرحته عنه.`,'البخاري (240)، ومسلم (1794)','صحيح','الثبات أمام السخرية',2]
 ];
 const EXTRA={
+23:['لم ينظر النبي <span class="saw">ﷺ</span> إلى اجتهاد معاذ وحده، بل راعى أثر تصرّفه على الآخرين؛ فالناس تختلف قدراتهم وظروفهم، وما يكون يسيرًا عليك قد يكون شاقًّا على غيرك. والتيسير المدروس حكمة، لا ضعف.','عند وضع خطة أو تكليف طالب أو فريق بمهمة، راعِ اختلاف القدرات والظروف، واستمع لمن يجد صعوبة، واجعل الأهداف واضحة والوسائل مرنة والتوقعات واقعية.','القائد الحكيم لا يقيس الناس على طاقته، بل يراعي طاقات من يقودهم.'],
+24:['هذا الموقف يكشف رقّة قلب النبي <span class="saw">ﷺ</span> وعظيم رحمته؛ فلم يترك الجذع يئنّ، بل نزل إليه وواساه حتى هدأ. فإذا كان هذا الحنان شمل جمادًا حنّ إلى القرب، فالقلوب البشرية أولى أن تُفهم وتُواسى حين يشتد عليها الحنين أو الفقد أو التعلّق.','حين ترى في بيتك أو مدرستك أو عملك من يمرّ بحنين أو فراق أو تعلّق مؤلم، فلا تسخر من مشاعره ولا تطلب منه أن يتجاوز سريعًا. اقترب منه، واستمع له، وواسه بكلمة طيبة وحضور صادق.','إذا كان النبي <span class="saw">ﷺ</span> قد واسى جذعًا حنّ إليه، فالقلوب أولى بالمواساة والرحمة.'],
+25:['لم يتجاهل النبي <span class="saw">ﷺ</span> الخطأ، بل عالجه دون إذلال صاحبه؛ فالحكمة ليست في شدة ردّ الفعل، وإنما في معالجة الخطأ برفق مع المحافظة على كرامة الإنسان.','عندما يخطئ طالب أو زميل: تجنّب إحراجه أمام الآخرين، وعالج الضرر أولًا، ووضّح الصواب بهدوء واحترام، واتفق معه على خطوة عملية تمنع تكرار الخطأ.','صحّح الخطأ، واحفظ كرامة الإنسان.'],
 28:['جمع النبي <span class="saw">ﷺ</span> بين أداء العبادة والرحمة بالصغار. ومن هديه نتعلم أن قرب الأطفال من العبادة يمكن أن يقترن بالرفق والاحتواء.','شجّع طفلك على الصلاة بجوارك، وعلّمه آدابها تدريجيًا، وتقبّل أخطاءه المناسبة لعمره، دون أن تجعل لحظات العبادة مرتبطة بالتوبيخ.','حب العبادة ينمو في بيئة من الرحمة والقدوة.'],
 29:['علّمنا النبي <span class="saw">ﷺ</span> أن كرامة الإنسان لا تُلغى باختلاف الدين أو الخلفية أو المكانة، مع ثبات عقيدتنا؛ فقد نظر إلى الإنسان من حيث كونه نفسًا لها حرمتها.','في المدرسة أو العمل أو البيت، احرص على احترام الجميع دون سخرية أو تقليل بسبب اختلاف ثقافة أو رأي أو مستوى اجتماعي، وعند الخلاف ناقش الفكرة دون أن تمسّ كرامة صاحبها.','الاختلاف لا يُسقط الاحترام، والكرامة حق لكل إنسان.'],
 30:['في الأمور الدنيوية الفنية نتعلّم من هذا الموقف احترام خبرة المختصين ومراجعة الرأي في ضوء النتائج.','قبل اتخاذ قرار خارج تخصصك استمع لأهل الخبرة، واستند إلى الأدلة، وراجع قرارك إذا ظهرت نتائج تخالف توقعاتك.','احترام الخبرة لا يُنقص من مكانتك.'],
@@ -283,7 +287,7 @@ function draw(){
  let L=M.filter(m=>(stage<0||m.st===stage+1)&&(!onlyV||m.vid||m.yt)&&(!q||m.q.includes(q)));
  if(order==='pub')L.sort((a,b)=>b.n-a.n);else if(order==='num')L.sort((a,b)=>a.n-b.n);else L.sort((a,b)=>SIRA.indexOf(a.n)-SIRA.indexOf(b.n));
  LIST=L;$('count').textContent=L.length===M.length?`${M.length} رسالة`:`${L.length} من ${M.length} رسالة`;
- $('grid').innerHTML=L.length?L.map(m=>`<button class="card${m.p?'':' ill'}" data-open="${m.n}"><span class="ph"><img loading="lazy" src="${m.img}" alt="">${m.p?'':`<span class="num">${m.n}</span>`}<span class="badges">${m.vid?'<span class="bd v">▶ فيديو</span>':m.yt?'<span class="bd v">▶ يوتيوب</span>':''}${m.p?'':'<span class="bd i">صورة توضيحية</span>'}</span></span><span class="cb"><span class="h">${esc(m.t)}</span><span class="dt">${m.n<=22?'≈ ':''}${fG.format(m.d)}</span><span class="val">${esc(m.v)}</span></span></button>`).join(''):'<p class="empty">لا توجد رسائل مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>';
+ $('grid').innerHTML=L.length?L.map(m=>`<button class="card${m.p?'':' ill'}" data-open="${m.n}"><span class="ph"><img loading="lazy" src="${m.img}" alt=""><span class="num">${m.n}</span><span class="badges">${m.vid?'<span class="bd v">▶ فيديو</span>':m.yt?'<span class="bd v">▶ يوتيوب</span>':''}${m.p?'':'<span class="bd i">صورة توضيحية</span>'}</span></span><span class="cb"><span class="h">${esc(m.t)}</span><span class="dt"><b class="rn">الرسالة ${m.n}</b> · ${m.n<=22?'≈ ':''}${fG.format(m.d)}</span><span class="val">${esc(m.v)}</span></span></button>`).join(''):'<p class="empty">لا توجد رسائل مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>';
 }
 
 // القادمة
