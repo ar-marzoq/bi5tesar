@@ -29,8 +29,70 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="motion-css">
+/* ===== انترو الشعار ===== */
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1f6233 0,#0d3d1b 55%,#06260f 100%);color:#fff;transition:opacity .7s ease,visibility .7s;overflow:hidden}
+#intro.out{opacity:0;visibility:hidden}
+#intro .stage{position:relative;width:min(78vw,340px);aspect-ratio:1;display:grid;place-items:center}
+#intro svg.star{position:absolute;inset:-18%;width:136%;height:136%;animation:spinS 14s linear infinite}
+#intro svg.star path{fill:none;stroke:#d9be76;stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+#intro svg.star path.b{stroke:#d9be7666;animation-delay:.25s}
+#intro .ring{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:2px solid #d9be76;opacity:0;animation:pulse 1.8s .9s ease-out 2}
+#intro .logo{position:relative;width:56%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #d9be76,0 20px 60px #0008;overflow:hidden;transform:scale(.2) rotate(-40deg);opacity:0;animation:pop .9s .55s cubic-bezier(.2,1.5,.35,1) forwards}
+#intro .logo img{width:100%;height:100%;display:block}
+#intro .logo::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-120%);animation:sweep 1s 1.45s ease-in-out forwards}
+#intro .words{position:absolute;bottom:-34%;width:200%;text-align:center}
+#intro .words b{display:block;font-size:clamp(30px,8vw,44px);font-weight:800;color:#f3dc9a;letter-spacing:.5px}
+#intro .words span{display:block;font-size:15px;color:#cfe0c8;margin-top:4px;letter-spacing:3px}
+#intro .words>*{opacity:0;transform:translateY(14px);animation:up .6s forwards}
+#intro .words b{animation-delay:1.35s}#intro .words span{animation-delay:1.6s}
+#intro .dust{position:absolute;inset:0;pointer-events:none}
+#intro .dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#e8c875;box-shadow:0 0 8px #e8c875;opacity:0;animation:rise linear infinite}
+#intro .skip{position:absolute;bottom:22px;left:22px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spinS{to{transform:rotate(360deg)}}
+@keyframes pop{to{transform:none;opacity:1}}
+@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
+/* ===== الحركة المستمرة ===== */
+#heroFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap{z-index:1}
+.hero .bgstar{position:absolute;width:min(70vw,620px);aspect-ratio:1;left:-14%;top:-30%;opacity:.13;animation:spinS 120s linear infinite;pointer-events:none;z-index:0}
+.hero .bgstar.b2{left:auto;right:-18%;top:auto;bottom:-45%;width:min(60vw,520px);animation-duration:160s;animation-direction:reverse;opacity:.09}
+.hero h1 b{background:linear-gradient(100deg,#d9b25a 0%,#f6e3a6 25%,#d9b25a 50%,#f6e3a6 75%,#d9b25a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.brand{position:relative}
+.brand img{position:relative;z-index:1}
+.brand::before{content:"";position:absolute;width:76px;height:76px;inset-inline-start:-6px;top:50%;margin-top:-38px;border-radius:50%;border:2px dashed #d9be76aa;animation:spinS 18s linear infinite}
+@media(max-width:600px){.brand::before{width:64px;height:64px;margin-top:-32px}}
+.feat img{animation:floaty 6s ease-in-out infinite;transition:transform .3s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.prog i{background:linear-gradient(90deg,#e8c875,#f8eab8,#c9a24a,#e8c875);background-size:200% 100%;animation:shine 3s linear infinite}
+.card{animation:cardIn .5s both;animation-delay:var(--d,0ms);position:relative}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card .ph{position:relative;overflow:hidden}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff6 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s;pointer-events:none}
+.card:hover .ph::after,.card:focus-visible .ph::after{transform:translateX(130%)}
+.card .ph img{transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .num{animation:numGlow 3.2s ease-in-out infinite;animation-delay:calc(var(--d,0ms) * 3)}
+@keyframes numGlow{0%,100%{box-shadow:0 0 0 0 #d9be7600}50%{box-shadow:0 0 0 5px #d9be7633}}
+@media (prefers-reduced-motion:reduce){#intro{display:none!important}#heroFx,.hero .bgstar{display:none}}
+</style>
 </head>
 <body>
+<div id="intro" role="presentation">
+ <div class="dust" id="introDust"></div>
+ <div class="stage">
+  <svg class="star" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8 L127 73 L192 100 L127 127 L100 192 L73 127 L8 100 L73 73 Z"/><path class="b" d="M35 35 L100 62 L165 35 L138 100 L165 165 L100 138 L35 165 L62 100 Z"/></svg>
+  <div class="ring"></div>
+  <div class="logo"><img src="img/logo_hi.png" alt="شعار باختصار"></div>
+  <div class="words"><b>باختصار</b><span>Bi5tesar · رسالة من السيرة</span></div>
+ </div>
+ <button class="skip" type="button" id="introSkip">تخطَّ</button>
+</div>
 
 <style>
 .hero{background:var(--grn);color:#f7f1dc;position:relative;overflow:hidden}
@@ -63,6 +125,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 @media(max-width:600px){.hero .wrap{padding-block:22px 26px;gap:20px}.brand{margin-bottom:14px}.brand img{width:52px;height:52px}.hero p.lead{font-size:16px;margin:10px 0 16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{min-width:0;padding:8px 10px}.stat b{font-size:22px}.stat span{font-size:12.5px}.feat{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:10px}.feat p{display:none}.feat h2{font-size:20px}}
 </style>
 <header class="hero">
+ <svg class="bgstar" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e8c875" stroke-width="1"><rect x="45" y="45" width="110" height="110"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="92"/><rect x="72" y="72" width="56" height="56" transform="rotate(22.5 100 100)"/><rect x="72" y="72" width="56" height="56" transform="rotate(67.5 100 100)"/></g></svg><svg class="bgstar b2" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e8c875" stroke-width="1"><rect x="45" y="45" width="110" height="110"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="92"/><rect x="72" y="72" width="56" height="56" transform="rotate(22.5 100 100)"/><rect x="72" y="72" width="56" height="56" transform="rotate(67.5 100 100)"/></g></svg>
  <div class="wrap">
   <div>
    <div class="brand"><img src="img/logo.png" alt="شعار باختصار"><span>قناة باختصار · توجيه ديني وتربوي</span></div>
@@ -277,7 +340,7 @@ const NEXT=[[34,'اتفق بوضوح'],[35,'خطّط ثم توكّل'],[36,'اح
 const PAGE_URL='https://ar-marzoq.github.io/bi5tesar/seerah/';
 const STAGES=['قبل البعثة وبداية الدعوة','مكة: الصبر والثبات','الهجرة','المدينة: في المسجد والبيت','المدينة: مع الناس','الغزوات والعهود','الفتح والوداع'];
 const SIRA=[31,32,2,33,9,6,34,35,12,7,39,21,1,28,23,24,27,36,37,48,10,43,25,13,4,46,49,26,3,30,20,29,50,8,5,40,38,47,15,11,18,14,22,45,44,41,17,16,42,19,51,52];
-const POSTER=new Set([1,2,3,4,5,6,20,7,8,9,10,11,12,13,14,15,28,30,31,32,33]);
+const POSTER=new Set(Array.from({length:33},(_,i)=>i+1));
 const VID=new Set([21,25,28,29,30,31,32,33]);
 const YT={24:'https://www.youtube.com/shorts/s-CSYBoIUOU'};
 const BASE=new Date(2026,11,31); // الرسالة 33: الخميس 31 ديسمبر 2026
@@ -311,7 +374,7 @@ function draw(){
  let L=M.filter(m=>(stage<0||m.st===stage+1)&&(!onlyV||m.vid||m.yt)&&(!q||m.q.includes(q)));
  if(order==='pub')L.sort((a,b)=>b.n-a.n);else if(order==='num')L.sort((a,b)=>a.n-b.n);else L.sort((a,b)=>SIRA.indexOf(a.n)-SIRA.indexOf(b.n));
  LIST=L;$('count').textContent=L.length===M.length?`${M.length} رسالة`:`${L.length} من ${M.length} رسالة`;
- $('grid').innerHTML=L.length?L.map(m=>`<button class="card${m.p?'':' ill'}" data-open="${m.n}"><span class="ph"><img loading="lazy" src="${m.img}" alt=""><span class="num">${m.n}</span><span class="badges">${m.vid?'<span class="bd v">▶ فيديو</span>':m.yt?'<span class="bd v">▶ يوتيوب</span>':''}${m.p?'':'<span class="bd i">صورة توضيحية</span>'}</span></span><span class="cb"><span class="h">${esc(m.t)}</span><span class="dt"><b class="rn">الرسالة ${m.n}</b> · ${m.n<=22?'≈ ':''}${fG.format(m.d)}</span><span class="val">${esc(m.v)}</span></span></button>`).join(''):'<p class="empty">لا توجد رسائل مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>';
+ $('grid').innerHTML=L.length?L.map((m,i)=>`<button style="--d:${Math.min(i,14)*45}ms" class="card${m.p?'':' ill'}" data-open="${m.n}"><span class="ph"><img loading="lazy" src="${m.img}" alt=""><span class="num">${m.n}</span><span class="badges">${m.vid?'<span class="bd v">▶ فيديو</span>':m.yt?'<span class="bd v">▶ يوتيوب</span>':''}${m.p?'':'<span class="bd i">صورة توضيحية</span>'}</span></span><span class="cb"><span class="h">${esc(m.t)}</span><span class="dt"><b class="rn">الرسالة ${m.n}</b> · ${m.n<=22?'≈ ':''}${fG.format(m.d)}</span><span class="val">${esc(m.v)}</span></span></button>`).join(''):'<p class="empty">لا توجد رسائل مطابقة. جرّب كلمة أخرى أو اختر «الكل».</p>';
 }
 
 // القادمة
@@ -352,6 +415,40 @@ $('onlyV').onchange=e=>{onlyV=e.target.checked;draw()};
 chips();draw();
 const hm=location.hash.match(/^#r(\d+)$/);if(hm)open(+hm[1]);
 }
+</script>
+<script id="motion-js">
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* الانترو: مرة واحدة في الجلسة */
+const I=document.getElementById('intro');
+let seen=false;try{seen=sessionStorage.getItem('b5intro')==='1';sessionStorage.setItem('b5intro','1')}catch(e){}
+if(!I){}else if(RM||seen||location.hash){I.remove()}else{
+ const d=document.getElementById('introDust');
+ for(let k=0;k<26;k++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(4+Math.random()*5)+'s';s.style.animationDelay=(Math.random()*3)+'s';const z=2+Math.random()*4;s.style.width=s.style.height=z+'px';d.appendChild(s)}
+ document.documentElement.style.overflow='hidden';
+ const end=()=>{if(I.classList.contains('out'))return;I.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),800)};
+ setTimeout(end,3000);I.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+}
+if(RM)return;
+/* غبار ذهبي متحرك في الواجهة */
+const H=document.querySelector('.hero');if(!H)return;
+const c=document.createElement('canvas');c.id='heroFx';c.setAttribute('aria-hidden','true');H.prepend(c);
+const x=c.getContext('2d');let W,Hh,P=[],run=true,dpr=Math.min(devicePixelRatio||1,2);
+const size=()=>{W=H.clientWidth;Hh=H.clientHeight;c.width=W*dpr;c.height=Hh*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+size();addEventListener('resize',size);
+const n=W<600?28:55;
+for(let k=0;k<n;k++)P.push({x:Math.random()*W,y:Math.random()*Hh,r:.6+Math.random()*2.2,v:.15+Math.random()*.45,a:Math.random()*6.28,s:.004+Math.random()*.01,o:.25+Math.random()*.55});
+new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)loop()}).observe(H);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+let raf=0;function loop(){cancelAnimationFrame(raf);if(!run)return;x.clearRect(0,0,W,Hh);
+ for(const p of P){p.y-=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*.3;if(p.y<-6){p.y=Hh+6;p.x=Math.random()*W}
+  const tw=p.o*(.6+.4*Math.sin(p.a*3));x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=`rgba(232,200,117,${tw})`;x.shadowColor='rgba(232,200,117,.8)';x.shadowBlur=6;x.fill()}
+ raf=requestAnimationFrame(loop)}
+loop();
+/* إمالة خفيفة لبوستر الأسبوع مع حركة المؤشر */
+const F=document.getElementById('feat');
+if(F&&matchMedia('(hover:hover)').matches){F.addEventListener('pointermove',e=>{const im=F.querySelector('img');if(!im)return;const r=F.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-6,ry=((e.clientX-r.left)/r.width-.5)*8;im.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`});F.addEventListener('pointerleave',()=>{const im=F.querySelector('img');if(im)im.style.transform=''})}
+})();
 </script>
 </body>
 </html>
